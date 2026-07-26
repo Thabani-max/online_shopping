@@ -1,0 +1,34 @@
+{% load static %}
+
+<h2>Product Review</h2>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if review %}
+        <h3>Review</h3>
+        <p><strong>Review for {{review.product.name}} </strong> {{review.reviewer_name}}</p>
+        <p><strong>Rating:</strong> {{ review.rating }} / 5</p>
+        <p><strong>Comment:</strong> {{ review.comment }}</p>
+        <p><strong>Verified Review:</strong> {{ review.verified }}</p>
+    {% else %}
+        <form method="POST">
+            {% csrf_token %}
+            <label for="product">Enter product name to view review:</label>
+            <input type="text" id="product" name="product" required />
+            <button type="submit">View Review</button>
+        </form>
+    {% endif %}
+
+<!-- Navigation Buttons -->
+<div style="margin-top: 20px;">
+
+    <a href="{% url 'eCommerce:product_page' %}">
+        <button>Back to Product</button>
+    </a>
+
+    <a href="{% url 'eCommerce:main_cart_page' %}">
+        <button>🛒 View Cart</button>
+    </a>
+</div>

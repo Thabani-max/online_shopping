@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+    <link href="{% static 'grabsomore/styles.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<body">
+    <h1>Stores List</h1>
+
+    {% if stores %}
+        <table border="1" cellpadding="10" cellspacing="0" style="background-color: beige;">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Store Description</th>
+                    <th>View Store</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for store in stores %}
+                    <tr>
+                        <td>{{ store.name }}</td>
+                        <td>{{ store.location }}</td>
+                        <td>{{store.description}}</td>
+                        <td>
+                            <form action="{% url 'eCommerce:store_detail' pk=store.pk%}">
+                                <button type="submit" class="btn btn-primary">View Store</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No stores available.</p>
+        <a href="{% url 'eCommerce:add_store' %}">
+            <button class="btn btn-primary">Add a Store</button>
+        </a>
+    {% endif %}
+
+    <br>
+    <!-- Navigation Buttons -->
+    <div style="margin-top: 20px;">
+        {% if not is_vendor %}
+        <a href="{% url 'eCommerce:main_cart_page' %}">
+            <button class="btn btn-primary">🛒 View Cart</button>
+        </a>
+        {% endif %}
+
+        <a href="{% url 'grabsomore:welcome' %}">
+            <button class="btn btn-secondary">Back Home</button>
+        </a>
+
+    <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+</html>

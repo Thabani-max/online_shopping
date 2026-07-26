@@ -1,0 +1,24 @@
+<h2>Change Product Details</h2>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="{% if form.instance.pk %}{% url 'eCommerce:change_price' pk=form.instance.pk %}
+{% endif %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Update Product</button>
+</form>
+
+<!-- Navigation Buttons -->
+<div style="margin-top: 20px;">
+    <a href="{% url 'grabsomore:welcome' %}">
+        <button style=" margin-right: 1cm;">Back to Home</button>
+    </a>
+
+    <a href="{% url 'eCommerce:main_cart_page' %}">
+        <button>🛒 View Cart</button>
+    </a>
+</div>

@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+    <link href="{% static 'grabsomore/styles.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <h2>Register An Account</h2>
+
+    <!-- This form sends registration info to the backend -->
+    <form method="POST" action="{% url 'grabsomore:register' %}">
+        {% csrf_token %}  <!-- Protects against cross-site attacks -->
+
+        <!-- New user type input -->
+        <label for="user_type">User Type:</label>
+        <select name="user_type" required>
+            <option value="Vendors">Vendor</option>
+            <option value="Buyers">Buyer</option>
+        </select><br><br>
+
+        <!-- New username input -->
+        <label for="username">Username:</label>
+        <input type="text" name="username" required><br><br>
+
+        <!-- Email address input -->
+        <label for="email">Email:</label>
+        <input type="email" name="email" required><br><br>
+
+        <!-- Password input -->
+        <label for="password">Password:</label>
+        <input type="password" name="password" required><br><br>
+
+        <!-- Password input -->
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" name="confirm_password" required><br><br>
+
+        <!-- Submit button -->
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+
+    <!-- Error message display -->
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <!-- Link to login page -->
+    <p style="color: rgb(2, 2, 44); font-weight: bold;">Already have an account? <a href="{% url 'grabsomore:login' %}">Login here</a></p>
+    <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+</html>

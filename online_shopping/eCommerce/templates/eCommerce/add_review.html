@@ -1,0 +1,61 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Review</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+    <link href="{% static 'grabsomore/styles.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <h2>Add Product Review</h2>
+    
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if is_buyer %}
+    <form method="POST">
+        {% csrf_token %}
+        <label for="rating">Rating:</label>
+        <select id="rating" name="rating" required>
+            <option value="">Select a rating</option>
+            <option value="1">1 Star</option>
+            <option value="2">2 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="5">5 Stars</option>
+        </select><br><br>
+
+        <label for="comment">Comment:</label>
+        <textarea id="comment" name="comment" required></textarea><br><br>
+
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+    {% endif %}
+
+    <!-- Navigation Buttons -->
+    <div style="margin-top: 20px;">
+        <a href="{% url 'eCommerce:reviews_list' %}">
+            <button class="btn btn-primary">📝 View Reviews</button>
+        </a>
+
+        <a href="{% url 'grabsomore:welcome' %}">
+            <button class="btn btn-secondary">Back Home</button>
+        </a>
+
+        {% if is_buyer %}
+        <a href="{% url 'eCommerce:main_cart_page' %}">
+            <button class="btn btn-primary">🛒 View Cart</button>
+        </a>
+        {% endif %}
+    <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+</html>

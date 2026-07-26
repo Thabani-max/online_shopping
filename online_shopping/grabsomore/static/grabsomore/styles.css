@@ -1,0 +1,16 @@
+
+body {
+    background-color: rgb(134, 210, 240);
+}
+
+h1 {
+    color: rgb(2, 2, 44);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+label {
+    color: rgb(12, 12, 155) ;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
